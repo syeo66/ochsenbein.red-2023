@@ -1,0 +1,355 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { Image } from "astro:assets";
+import Me from "../assets/red.png";
+import Background from "../assets/background.png";
+import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+
+const pageTitle = `Privacy Policy | ${SITE_TITLE}`;
+const pageDescription =
+  "Privacy policy and data protection information in accordance with the Swiss FADP";
+
+const portraitAnimation = {
+  old: {
+    name: "portrait",
+    duration: "0.7s",
+    delay: "0.4s",
+    easing: "ease-in-out",
+    fillMode: "backwards",
+  },
+  new: {
+    name: "portraitRev",
+    duration: "0.7s",
+    easing: "ease-in-out",
+    fillMode: "forwards",
+  },
+};
+
+const portraitSlide = {
+  forwards: portraitAnimation,
+  backwards: portraitAnimation,
+};
+---
+
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <BaseHead title={pageTitle} description={pageDescription} />
+  </head>
+  <body>
+    <div class="background" transition:persist>
+      <Image src={Background} loading="eager" alt="" />
+    </div>
+    <div class="wrapper">
+      <Header title={pageTitle} />
+      <main transition:animate="slide">
+        <h1>Privacy Policy</h1>
+        <p>
+          Information about data processing in accordance with the Swiss Federal
+          Act on Data Protection (FADP).
+        </p>
+
+        <h2>1. Data Controller</h2>
+        <p>Responsible for the processing of personal data on this website:</p>
+        <p>
+          <strong>Red Ochsenbein</strong>
+          <br />
+          Haldenweg 3<br />
+          3400 Burgdorf
+          <br />
+          Switzerland
+        </p>
+        <p>
+          Email: <a href="mailto:website@c40d9986.com">website@c40d9986.com</a>
+          <br />
+          Phone: <a href="tel:+41763737020">+41 76 373 70 20</a>
+        </p>
+
+        <h2>2. Data Processing Overview</h2>
+        <p>
+          This website is designed with privacy in mind and collects no personal
+          data itself. The only data processed is the technical data that arises
+          when you visit the site (see Sections 3 and 5) and the data you send
+          us when you contact us by email (see Section 4).
+        </p>
+
+        <h2>3. Website Hosting &amp; Server Logs</h2>
+        <p>
+          This website is hosted by Contabo GmbH (Aschauer Straße 32a, 81549
+          Munich, Germany) on servers located in Frankfurt, Germany. It is
+          delivered through the Cloudflare network (see Section 5), so requests
+          pass through Cloudflare before reaching the server. For technical
+          reasons, the following data may be temporarily stored in server log
+          files by the hosting provider and by Cloudflare:
+        </p>
+        <ul>
+          <li>IP address (anonymized in the hosting logs)</li>
+          <li>Date and time of access</li>
+          <li>Browser type and version</li>
+          <li>Operating system</li>
+          <li>Referrer URL</li>
+        </ul>
+        <p>
+          <strong>Purpose:</strong> Ensuring website functionality, security,
+          and technical troubleshooting.
+        </p>
+        <p>
+          <strong>Legal basis:</strong> Legitimate interest in secure and
+          reliable website operation.
+        </p>
+        <p>
+          <strong>Retention:</strong> Log files at the hosting provider are
+          typically deleted after 7-14 days. Cloudflare retains its logs
+          according to its own retention periods.
+        </p>
+
+        <h2>4. Contact via Email</h2>
+        <p>
+          When you contact us via email, we process the personal data you
+          provide (such as your name, email address, and message content).
+        </p>
+        <p>
+          <strong>Purpose:</strong> To respond to your inquiry and communicate
+          with you.
+        </p>
+        <p>
+          <strong>Legal basis:</strong> Your consent and our legitimate interest
+          in responding to inquiries.
+        </p>
+        <p>
+          <strong>Retention:</strong> Your email correspondence is retained as
+          long as necessary to handle your request, then deleted unless legal
+          obligations require longer retention.
+        </p>
+
+        <h2>5. Third-Party Services</h2>
+        <p>
+          <strong>External Links:</strong> This website contains links to
+          external sites and platforms (for example red.photos, GitHub or
+          dev.to). When you click these links, you leave this website and are
+          subject to the privacy policies of those sites. We have no control
+          over and assume no responsibility for their privacy practices.
+        </p>
+        <p>
+          <strong>Cloudflare:</strong> This website is protected and accelerated
+          by Cloudflare (Cloudflare, Inc., 101 Townsend St, San Francisco, CA
+          94107, USA). Cloudflare acts as a reverse proxy and content delivery
+          network (CDN): your requests are routed through Cloudflare servers,
+          which may be located in any country, typically close to your location.
+          In doing so, Cloudflare processes technical data such as your IP
+          address, request details and browser information to deliver the
+          website, defend against attacks (DDoS protection) and block malicious
+          traffic. Cloudflare may also set technical cookies strictly necessary
+          for security purposes. <strong>Legal basis:</strong> Legitimate
+          interest in a secure, fast and reliable website. More information:
+          <a
+            href="https://www.cloudflare.com/privacypolicy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            cloudflare.com/privacypolicy
+          </a>
+          .
+        </p>
+        <p>
+          <strong>No Cookies or Tracking:</strong> This website itself does not
+          use cookies, local storage, analytics tools, or tracking services. We
+          do not monitor your browsing behavior.
+        </p>
+
+        <h2>6. Your Rights Under FADP</h2>
+        <p>
+          Under the Swiss Federal Act on Data Protection, you have the following
+          rights:
+        </p>
+        <ul>
+          <li>
+            <strong>Right to Access:</strong> You can request information about
+            what personal data we process about you.
+          </li>
+          <li>
+            <strong>Right to Rectification:</strong> You can request correction
+            of inaccurate or incomplete data.
+          </li>
+          <li>
+            <strong>Right to Deletion:</strong> You can request deletion of your
+            personal data, subject to legal retention requirements.
+          </li>
+          <li>
+            <strong>Right to Data Portability:</strong> You can request your
+            data in a structured, commonly used format.
+          </li>
+          <li>
+            <strong>Right to Object:</strong> You can object to processing based
+            on legitimate interests.
+          </li>
+          <li>
+            <strong>Right to Lodge a Complaint:</strong> You can file a
+            complaint with the Swiss Federal Data Protection and Information
+            Commissioner (FDPIC) if you believe your rights have been violated.
+          </li>
+        </ul>
+        <p>
+          To exercise these rights, please contact us using the details in
+          Section 1.
+        </p>
+
+        <h2>7. Data Security</h2>
+        <p>
+          We implement appropriate technical and organizational measures to
+          protect your personal data against unauthorized access, loss, or
+          alteration. This includes:
+        </p>
+        <ul>
+          <li>HTTPS encryption for all data transmission</li>
+          <li>Regular security updates</li>
+          <li>Minimal data collection and storage</li>
+          <li>Access controls and data minimization principles</li>
+        </ul>
+        <p>
+          However, no method of transmission over the internet is 100% secure.
+          While we strive to protect your data, we cannot guarantee absolute
+          security.
+        </p>
+
+        <h2>8. Data Transfers</h2>
+        <p>
+          The website is hosted in Frankfurt, Germany, which provides an
+          adequate level of data protection according to the Swiss Federal
+          Council. Because traffic is routed through Cloudflare, data may also
+          be processed in other countries, including the USA. Cloudflare, Inc.
+          is certified under the Swiss-U.S. Data Privacy Framework, which the
+          Swiss Federal Council recognises as providing adequate protection.
+          Should this certification lapse, Cloudflare relies on standard
+          contractual clauses, so that adequate protection is ensured in
+          accordance with FADP requirements.
+        </p>
+
+        <h2>9. Children's Privacy</h2>
+        <p>
+          This website is not directed at children under 13 years of age. We do
+          not knowingly collect personal data from children. If you believe we
+          have inadvertently collected data from a child, please contact us
+          immediately.
+        </p>
+
+        <h2>10. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect changes
+          in our practices or legal requirements. The date of the last update is
+          shown below.
+        </p>
+
+        <p>
+          <strong>Last updated:</strong> November 2026
+        </p>
+        <p>
+          If you have any questions about this Privacy Policy, please contact us
+          at <a href="mailto:website@c40d9986.com">website@c40d9986.com</a>.
+        </p>
+      </main>
+    </div>
+    <Footer />
+    <div class="me" transition:persist transition:animate={portraitSlide}>
+      <Image src={Me} alt="Red Ochsenbein" loading="eager" />
+    </div>
+    <style lang="scss">
+      body {
+        color: #fafafa;
+        min-height: 100%;
+        box-sizing: border-box;
+
+        @media (prefers-reduced-motion) {
+          animation: none;
+        }
+
+        .background {
+          z-index: -2;
+          content: "";
+          position: fixed;
+          background: black;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          right: 0;
+
+          img {
+            width: 100dvw;
+            height: 100dvh;
+            object-fit: cover;
+
+            animation-name: background;
+            animation-timing-function: linear;
+            animation-duration: 60s;
+            animation-iteration-count: 1;
+            animation-fill-mode: forwards;
+          }
+        }
+
+        .me {
+          position: fixed;
+          bottom: 0;
+          height: 100%;
+          display: flex;
+          right: 0;
+          z-index: -1;
+
+          img {
+            object-fit: contain;
+            object-position: bottom right;
+            max-height: 100vh;
+          }
+        }
+      }
+
+      .wrapper {
+        margin: 0 auto;
+        max-width: 65ch;
+        padding: 20px;
+      }
+
+      main {
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 0.5rem;
+        padding: 1rem 2rem 2rem;
+        margin: 0 -2rem;
+
+        :global(:first-child) {
+          margin-top: 0;
+        }
+
+        @media screen and (min-width: 768px) {
+          padding: 2rem;
+        }
+      }
+
+      @keyframes background {
+        0% {
+          object-position: 0 100%;
+        }
+        100% {
+          object-position: 100% 100%;
+        }
+      }
+
+      @keyframes portrait {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(0%);
+        }
+      }
+      @keyframes portraitRev {
+        0% {
+          transform: translateX(0%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+    </style>
+  </body>
+</html>
