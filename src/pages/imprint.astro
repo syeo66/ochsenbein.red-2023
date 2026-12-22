@@ -3,33 +3,11 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { Image } from "astro:assets";
-import Me from "../assets/red.png";
 import Background from "../assets/background.png";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 
 const pageTitle = `Imprint | ${SITE_TITLE}`;
 const pageDescription = "Legal imprint and contact information";
-
-const portraitAnimation = {
-  old: {
-    name: "portrait",
-    duration: "0.7s",
-    delay: "0.4s",
-    easing: "ease-in-out",
-    fillMode: "backwards",
-  },
-  new: {
-    name: "portraitRev",
-    duration: "0.7s",
-    easing: "ease-in-out",
-    fillMode: "forwards",
-  },
-};
-
-const portraitSlide = {
-  forwards: portraitAnimation,
-  backwards: portraitAnimation,
-};
 ---
 
 <!doctype html>
@@ -77,18 +55,9 @@ const portraitSlide = {
       </main>
     </div>
     <Footer />
-    <div class="me" transition:persist transition:animate={portraitSlide}>
-      <Image src={Me} alt="Red Ochsenbein" loading="eager" />
-    </div>
     <style lang="scss">
       body {
         color: #fafafa;
-        min-height: 100%;
-        box-sizing: border-box;
-
-        @media (prefers-reduced-motion) {
-          animation: none;
-        }
 
         .background {
           z-index: -2;
@@ -110,27 +79,17 @@ const portraitSlide = {
             animation-duration: 60s;
             animation-iteration-count: 1;
             animation-fill-mode: forwards;
-          }
-        }
 
-        .me {
-          position: fixed;
-          bottom: 0;
-          height: 100%;
-          display: flex;
-          right: 0;
-          z-index: -1;
-
-          img {
-            object-fit: contain;
-            object-position: bottom right;
-            max-height: 100vh;
+            @media (prefers-reduced-motion) {
+              animation: none;
+            }
           }
         }
       }
 
       .wrapper {
         margin: 0 auto;
+        width: calc(100% - 40px);
         max-width: 65ch;
         padding: 20px;
       }
@@ -139,7 +98,7 @@ const portraitSlide = {
         background: rgba(0, 0, 0, 0.7);
         border-radius: 0.5rem;
         padding: 1rem 2rem 2rem;
-        margin: 0 -2rem;
+        margin: 0 -20px;
 
         :global(:first-child) {
           margin-top: 0;
@@ -156,23 +115,6 @@ const portraitSlide = {
         }
         100% {
           object-position: 100% 100%;
-        }
-      }
-
-      @keyframes portrait {
-        0% {
-          transform: translateX(100%);
-        }
-        100% {
-          transform: translateX(0%);
-        }
-      }
-      @keyframes portraitRev {
-        0% {
-          transform: translateX(0%);
-        }
-        100% {
-          transform: translateX(100%);
         }
       }
     </style>

@@ -8,8 +8,11 @@ import { shuffle } from "../utils/shuffle";
 const data = await getCollection("experiments");
 ---
 
-<Layout>
-  <h2>Experiments</h2>
+<Layout
+  title="Experiments"
+  description="Side projects by Red Ochsenbein: a music player, a modular synthesizer, a slow movie player and more."
+>
+  <h1>Experiments</h1>
 
   {shuffle(data).map(({ data: entry }) => {
     return (
@@ -18,7 +21,7 @@ const data = await getCollection("experiments");
           <Image loading="lazy" src={entry.image} alt={entry.name} />
         </div>
         <div>
-          <h3>{entry.name}</h3>
+          <h2>{entry.name}</h2>
           <p>{entry.short}</p>
           <p>{entry.description}</p>
           <hr />
@@ -42,8 +45,9 @@ const data = await getCollection("experiments");
 </Layout>
 
 <style>
-  h2 {
+  h1 {
     color: var(--color-text);
+    font-size: 1.5rem;
   }
 
   .entry {
@@ -55,6 +59,10 @@ const data = await getCollection("experiments");
     border-bottom: 1px solid var(--color-text);
     box-shadow: 0 2px 0 rgba(255, 255, 255, 0.3);
     border-radius: 1rem;
+  }
+
+  .entry h2 {
+    font-size: 1.17rem;
   }
 
   .entry strong {

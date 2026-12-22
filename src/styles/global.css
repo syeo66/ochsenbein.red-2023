@@ -3,10 +3,17 @@
   https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
  */
+@view-transition {
+  navigation: auto;
+}
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
   font-family: Verdana, sans-serif;
   text-align: left;
-  background-color: #fff;
+  background-color: #000;
   word-wrap: break-word;
   overflow-wrap: break-word;
   line-height: 1.5;
@@ -23,7 +30,7 @@ b {
   color: var(--color-text);
 }
 a {
-  color: #3273dc;
+  color: var(--color-link);
 }
 nav a {
   margin-right: 10px;
@@ -31,7 +38,7 @@ nav a {
 nav a.active {
   font-weight: bold;
   text-decoration: none;
-  filter: brightness(180%);
+  color: var(--color-link-active);
 }
 textarea {
   width: 100%;

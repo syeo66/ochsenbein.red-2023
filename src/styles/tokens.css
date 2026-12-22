@@ -1,4 +1,6 @@
 :root {
   --color-text: #ddd;
   --color-primary: #a63f3f;
+  --color-link: #93c0ff;
+  --color-link-active: #5acfff;
 }
