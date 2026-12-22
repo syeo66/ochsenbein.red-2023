@@ -12,15 +12,15 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.4.14",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "sass": "^1.108.2",
-    "typescript": "^7.0.2",
+    "sass": "^1.109.0",
+    "typescript": "^7.1.2",
     "vite-plus": "catalog:"
   }
 }
