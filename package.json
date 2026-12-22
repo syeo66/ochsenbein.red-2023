@@ -19,8 +19,8 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "sass": "^1.109.0",
+    "sass": "^2.2.0",
     "typescript": "^7.1.2",
-    "vite-plus": "catalog:"
+    "vite-plus": "^1.11.1"
   }
 }
