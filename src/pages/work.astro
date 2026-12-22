@@ -2,7 +2,7 @@
 import Layout from "../layouts/Page.astro";
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
-import Tag from "../components/Tag.astro";
+import TagList from "../components/TagList.astro";
 import ProjectLink from "../components/ProjectLink.astro";
 import { PROJECT_IMAGE_WIDTHS, PROJECT_IMAGE_SIZES } from "../consts";
 import { shuffle } from "../utils/shuffle";
@@ -49,11 +49,7 @@ const data = await getCollection("portfolio");
             </>
           </div>
 
-          <p class="tags">
-            {entry.tags.map((tag) => (
-              <Tag>{tag}</Tag>
-            ))}
-          </p>
+          <TagList tags={entry.tags} />
           {entry.website && (
             <ProjectLink href={entry.website} name={entry.name} />
           )}
@@ -127,11 +123,5 @@ const data = await getCollection("portfolio");
   .entry .image img {
     border-radius: 0.5rem;
     border: 1px solid rgba(255, 255, 255, 0.5);
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
   }
 </style>
