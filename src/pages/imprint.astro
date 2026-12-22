@@ -1,19 +1,9 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { Image } from "astro:assets";
-import Background from "../assets/background.png";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
-
-const pageTitle = `Imprint | ${SITE_TITLE}`;
-const pageDescription = "Legal imprint and contact information";
+import Layout from "../layouts/Page.astro";
 ---
 
-<!doctype html>
-<html lang="en" transition:animate="none">
-  <head>
-    <BaseHead title={pageTitle} description={pageDescription} />
+<Layout title="Imprint" description="Legal imprint and contact information">
+  <Fragment slot="head">
     <meta
       name="robots"
       content="noindex, nofollow, noarchive, nosnippet, notranslate, noimageindex"
@@ -26,97 +16,24 @@ const pageDescription = "Legal imprint and contact information";
       name="bingbot"
       content="noindex, nofollow, noarchive, nosnippet, notranslate, noimageindex"
     />
-  </head>
-  <body>
-    <div class="background" transition:persist>
-      <Image src={Background} loading="eager" alt="" />
-    </div>
-    <div class="wrapper">
-      <Header title={pageTitle} />
-      <main transition:animate="slide">
-        <h1>Imprint</h1>
+  </Fragment>
 
-        <p>
-          <strong>Red Ochsenbein</strong>
-        </p>
-        <p>
-          Mühlegasse 1<br />
-          3400 Burgdorf
-          <br />
-          Switzerland
-        </p>
+  <h1>Imprint</h1>
 
-        <p>
-          Phone: <a href="tel:+41763737020">+41 76 373 70 20</a>
-        </p>
-        <p>
-          Email: <a href="mailto:website@c40d9986.com">website@c40d9986.com</a>
-        </p>
-      </main>
-    </div>
-    <Footer />
-    <style lang="scss">
-      body {
-        color: #fafafa;
+  <p>
+    <strong>Red Ochsenbein</strong>
+  </p>
+  <p>
+    Mühlegasse 1<br />
+    3400 Burgdorf
+    <br />
+    Switzerland
+  </p>
 
-        .background {
-          z-index: -2;
-          content: "";
-          position: fixed;
-          background: black;
-          top: 0;
-          left: 0;
-          bottom: 0;
-          right: 0;
-
-          img {
-            width: 100dvw;
-            height: 100dvh;
-            object-fit: cover;
-
-            animation-name: background;
-            animation-timing-function: linear;
-            animation-duration: 60s;
-            animation-iteration-count: 1;
-            animation-fill-mode: forwards;
-
-            @media (prefers-reduced-motion) {
-              animation: none;
-            }
-          }
-        }
-      }
-
-      .wrapper {
-        margin: 0 auto;
-        width: calc(100% - 40px);
-        max-width: 65ch;
-        padding: 20px;
-      }
-
-      main {
-        background: rgba(0, 0, 0, 0.7);
-        border-radius: 0.5rem;
-        padding: 1rem 2rem 2rem;
-        margin: 0 -20px;
-
-        :global(:first-child) {
-          margin-top: 0;
-        }
-
-        @media screen and (min-width: 768px) {
-          padding: 2rem;
-        }
-      }
-
-      @keyframes background {
-        0% {
-          object-position: 0 100%;
-        }
-        100% {
-          object-position: 100% 100%;
-        }
-      }
-    </style>
-  </body>
-</html>
+  <p>
+    Phone: <a href="tel:+41763737020">+41 76 373 70 20</a>
+  </p>
+  <p>
+    Email: <a href="mailto:website@c40d9986.com">website@c40d9986.com</a>
+  </p>
+</Layout>

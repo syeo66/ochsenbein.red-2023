@@ -1,0 +1,22 @@
+---
+export interface Props {
+  href: string;
+  name: string;
+}
+
+const { href, name } = Astro.props;
+const { hostname } = new URL(href);
+
+const label =
+  hostname === "github.com"
+    ? "View on GitHub"
+    : hostname.endsWith(".github.io")
+      ? "Play it"
+      : "Visit website";
+---
+
+<p>
+  <a href={href} target="_blank" aria-label={`${label}: ${name}`}>
+    {label}
+  </a>
+</p>

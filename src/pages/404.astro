@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Page.astro";
+---
+
+<Layout title="Page not found" description="This page does not exist.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+  </Fragment>
+
+  <h1>Page not found</h1>
+  <p>There is nothing at this address.</p>
+  <p>
+    <a href="/">Back to the homepage</a>
+  </p>
+</Layout>
+
+<style>
+  h1 {
+    color: var(--color-text);
+    font-size: 1.5rem;
+  }
+</style>

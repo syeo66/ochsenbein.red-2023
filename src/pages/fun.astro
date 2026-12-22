@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Layout from "../layouts/Page.astro";
 import Tag from "../components/Tag.astro";
+import ProjectLink from "../components/ProjectLink.astro";
+import { PROJECT_IMAGE_WIDTHS, PROJECT_IMAGE_SIZES } from "../consts";
 import { shuffle } from "../utils/shuffle";
 
 const data = await getCollection("experiments");
@@ -18,7 +20,14 @@ const data = await getCollection("experiments");
     return (
       <div class="entry">
         <div class="image">
-          <Image loading="lazy" src={entry.image} alt={entry.name} />
+          <Image
+            loading="lazy"
+            src={entry.image}
+            alt={entry.name}
+            width={Math.min(entry.image.width, 1280)}
+            widths={PROJECT_IMAGE_WIDTHS}
+            sizes={PROJECT_IMAGE_SIZES}
+          />
         </div>
         <div>
           <h2>{entry.name}</h2>
@@ -32,11 +41,7 @@ const data = await getCollection("experiments");
             ))}
           </p>
           {entry.website && (
-            <p>
-              <a href={entry.website} target="_blank">
-                {entry.website}
-              </a>
-            </p>
+            <ProjectLink href={entry.website} name={entry.name} />
           )}
         </div>
       </div>

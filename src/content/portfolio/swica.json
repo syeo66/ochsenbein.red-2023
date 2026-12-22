@@ -7,5 +7,5 @@
   "short": "A new online presence for the swiss insurance company Swica.",
   "description": "",
   "tasks": "Frontend Development Lead for the relaunch of the website. Vue.js, jQuery and Handlebars frontend for a Sitecore environment.",
-  "tags": ["Typescript", "Vue.js", "CSS", "Handlebars"]
+  "tags": ["TypeScript", "Vue.js", "CSS", "Handlebars"]
 }

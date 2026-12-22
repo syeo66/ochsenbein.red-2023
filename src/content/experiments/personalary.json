@@ -6,7 +6,7 @@
   "short": "A personal signage dashboard web application using React and Express. This application is intended to run on a Raspberry Pi to be a beautiful 'smart mirror' or 'smart picture frame' and dashboard. (Work in Progress)",
   "tags": [
     "React",
-    "Typescript",
+    "TypeScript",
     "Zod",
     "Websockets",
     "Express",

@@ -3,6 +3,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { Image } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
 import Background from "../assets/background.png";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 
@@ -21,6 +22,8 @@ const pageDescription = description || SITE_DESCRIPTION;
 <html lang="en" transition:animate="none">
   <head>
     <BaseHead title={pageTitle} description={pageDescription} />
+    <slot name="head" />
+    <ClientRouter />
   </head>
   <body>
     <div class="background" transition:persist>
@@ -33,6 +36,21 @@ const pageDescription = description || SITE_DESCRIPTION;
       </main>
     </div>
     <Footer />
+    <script>
+      // The background node persists across pages, but moving it restarts its
+      // CSS animation. Carry the elapsed time over to keep the pan going.
+      const pan = () =>
+        document.querySelector(".background img")?.getAnimations()[0];
+      let elapsed: CSSNumberish | null = null;
+
+      document.addEventListener("astro:before-swap", () => {
+        elapsed = pan()?.currentTime ?? null;
+      });
+      document.addEventListener("astro:after-swap", () => {
+        const animation = pan();
+        if (animation && elapsed !== null) animation.currentTime = elapsed;
+      });
+    </script>
     <style lang="scss">
       body {
         color: #fafafa;
@@ -54,9 +72,9 @@ const pageDescription = description || SITE_DESCRIPTION;
 
             animation-name: background;
             animation-timing-function: linear;
-            animation-duration: 60s;
-            animation-iteration-count: 1;
-            animation-fill-mode: forwards;
+            animation-duration: 240s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
 
             @media (prefers-reduced-motion) {
               animation: none;

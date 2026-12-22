@@ -7,5 +7,5 @@
   "short": "Accessory website to the successful SRF TV show 'Wilder'.",
   "description": "",
   "tasks": "Custom built map using D3js and jQuery. Google Firebase backend for user content.",
-  "tags": ["Javascript", "SVG", "jQuery", "D3js", "Firebase"]
+  "tags": ["JavaScript", "SVG", "jQuery", "D3js", "Firebase"]
 }
