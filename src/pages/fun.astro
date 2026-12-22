@@ -82,7 +82,10 @@ const data = await getCollection("experiments");
 
   @media (prefers-reduced-motion: no-preference) {
     .entry .image {
-      animation: fade-in linear;
+      /* No `animation` shorthand: the CSS minifier would merge the timeline
+         into it, which is invalid and makes browsers drop the animation. */
+      animation-name: fade-in;
+      animation-timing-function: linear;
       animation-timeline: view(95% 0);
     }
   }
